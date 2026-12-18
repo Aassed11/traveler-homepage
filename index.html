@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>트래블러 | 대전 단체여행 전문 여행사</title>
+<meta name="description" content="대전 트래블러여행사. 동남아·중국 단체여행, 가족여행, 기업 연수를 인원과 일정에 맞춰 1:1 맞춤 견적으로 준비합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="트래블러 | 대전 단체여행 전문 여행사">
+<meta property="og:description" content="동남아·중국 단체여행 1:1 맞춤 견적. 카카오톡으로 편하게 문의하세요.">
+<meta property="og:image" content="https://traveler-kr.com/img/og.jpg">
+<meta property="og:url" content="https://traveler-kr.com/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ───── 헤더 ───── -->
+<header class="hd">
+  <div class="hd-top wrap">
+    <a href="#" class="logo" aria-label="트래블러 홈"><span>TRA</span><em>V</em><span>ELER</span></a>
+    <form class="search" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="어디로 떠나고 싶으세요?" aria-label="여행지 검색" autocomplete="off">
+      <button aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+      <ul class="search-suggest" id="searchSuggest"></ul>
+    </form>
+    <div class="hd-promo"><small>부모님 효도여행 1순위</small><b>신선의 산 장가계</b></div>
+    <nav class="hd-util">
+      <a href="http://pf.kakao.com/_ICcSn/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 6l-1 3.6 4-2.6c.6.1 1.2.1 1.8.1 5 0 9-3.1 9-7S17 4 12 4z"/></svg>카톡상담</a>
+      <a href="tel:010-9675-0307"><svg viewBox="0 0 24 24"><path d="M6.6 3h3l1.5 4.5-2 1.3a11 11 0 0 0 6 6l1.3-2L21 14.4v3A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.6 3z"/></svg>전화상담</a>
+      <a href="https://blog.traveler-kr.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 16.5h6"/></svg>여행이야기</a>
+    </nav>
+  </div>
+  <div class="gnb">
+    <div class="wrap gnb-in">
+      <button class="allmenu" id="allMenuBtn"><i></i>전체메뉴</button>
+      <ul class="gnb-main">
+        <li><a href="#sea" class="on">동남아</a></li>
+        <li><a href="#china">중국</a></li>
+        <li><a href="#group">단체·기업연수</a></li>
+        <li><a href="#guide">이용안내</a></li>
+        <li><a href="http://pf.kakao.com/_ICcSn/chat" target="_blank" rel="noopener">맞춤견적 문의</a></li>
+        <li><a href="https://blog.traveler-kr.com" target="_blank" rel="noopener">여행이야기</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="lnb">
+    <div class="wrap lnb-in" id="lnb"></div>
+  </div>
+  <div class="allmenu-panel" id="allMenuPanel">
+    <div class="wrap" id="allMenuInner"></div>
+  </div>
+</header>
+
+<main>
+<!-- ───── 메인 슬라이드 ───── -->
+<section class="hero">
+  <div class="hero-track" id="heroTrack"></div>
+  <div class="hero-panel">
+    <div class="hero-text" id="heroText"></div>
+    <div class="hero-ctrl">
+      <button id="heroPrev" aria-label="이전">&#8249;</button>
+      <span><b id="heroNow">1</b> / <i id="heroTotal">3</i></span>
+      <button id="heroNext" aria-label="다음">&#8250;</button>
+    </div>
+  </div>
+</section>
+
+<!-- ───── 추천지역 아이콘 ───── -->
+<section class="sec">
+  <div class="wrap">
+    <h2 class="sec-tit">트래블러 추천 대표지역</h2>
+    <ul class="quick" id="quickList"></ul>
+  </div>
+</section>
+
+<!-- ───── 동남아 ───── -->
+<section class="sec sec-gray" id="sea">
+  <div class="wrap">
+    <h2 class="sec-tit">겨울에서 다시 여름, <strong>동남아 대표지역</strong></h2>
+    <div class="tabs" data-area="sea">
+      <button class="on" data-tab="all">전체</button>
+      <button data-tab="vietnam">베트남</button>
+      <button data-tab="thai">태국·라오스</button>
+      <button data-tab="phil">필리핀</button>
+    </div>
+    <div class="cards" id="cards-sea"></div>
+  </div>
+</section>
+
+<!-- ───── 배너 ───── -->
+<section class="wrap">
+  <a class="band" href="http://pf.kakao.com/_ICcSn/chat" target="_blank" rel="noopener" id="group">
+    <div>
+      <p class="band-kicker">단체여행은 트래블러에게</p>
+      <p class="band-tit">인원·일정·예산에 맞춘 <b>1:1 맞춤 견적</b></p>
+      <span class="band-btn">카카오톡으로 견적 받기</span>
+    </div>
+    <ul class="band-list">
+      <li>동창·친목 모임</li><li>부모님 효도여행</li><li>기업 연수·포상</li><li>학교·단체 행사</li>
+    </ul>
+  </a>
+</section>
+
+<!-- ───── 중국 ───── -->
+<section class="sec" id="china">
+  <div class="wrap">
+    <h2 class="sec-tit">가깝지만 웅장한, <strong>중국 대표지역</strong></h2>
+    <div class="tabs" data-area="china">
+      <button class="on" data-tab="all">전체</button>
+      <button data-tab="hunan">장가계·호남</button>
+      <button data-tab="north">북경·백두산·서안</button>
+      <button data-tab="east">상해·하문·운남</button>
+    </div>
+    <div class="cards" id="cards-china"></div>
+  </div>
+</section>
+
+<!-- ───── 3단 박스 ───── -->
+<section class="wrap boxes">
+  <a class="box b1" href="http://pf.kakao.com/_ICcSn/chat" target="_blank" rel="noopener">
+    <p>원하는 일정 그대로</p><h3>단체·가족<br>맞춤 견적</h3><span class="ico">✈</span>
+  </a>
+  <a class="box b2" href="https://blog.traveler-kr.com" target="_blank" rel="noopener">
+    <p>직접 다녀온 생생한 정보</p><h3>트래블러<br>여행 이야기</h3><span class="ico">✎</span>
+  </a>
+  <a class="box b3" href="https://www.youtube.com/@traveler_daejeon" target="_blank" rel="noopener">
+    <p>영상으로 먼저 떠나는 여행</p><h3>트래블러<br>유튜브</h3><span class="ico">▶</span>
+  </a>
+</section>
+
+<!-- ───── 이용안내 ───── -->
+<section class="sec sec-gray guide" id="guide">
+  <div class="wrap">
+    <h2 class="sec-tit">트래블러 이용안내</h2>
+    <ul class="guide-list">
+      <li><span class="gi">💬</span><div><b>맞춤 견적 문의</b><p>여행 지역, 날짜, 인원, 출발 공항, 원하는 호텔 등급을 알려 주시면 일정표와 견적서를 보내 드립니다.</p></div></li>
+      <li><span class="gi">✈️</span><div><b>항공권 예약</b><p>단체 인원에 맞는 항공편을 찾아 시간대와 요금을 비교해 안내해 드립니다.</p></div></li>
+      <li><span class="gi">🛡️</span><div><b>여행자보험 가입</b><p>단체 해외·국내 여행자보험 가입을 대행하고 보험증서까지 챙겨 드립니다.</p></div></li>
+      <li><span class="gi">📄</span><div><b>입국 서류 안내</b><p>중국 전자 입국신고, 필리핀 eTravel 등 나라별 입국 서류 작성을 도와드립니다.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">카카오톡 채널 <b>트래블러</b>에서 빠르고 편하게 상담받으세요. <a href="http://pf.kakao.com/_ICcSn/chat" target="_blank" rel="noopener">상담하기</a></div>
+</div>
+</main>
+
+<!-- ───── 푸터 ───── -->
+<footer class="ft">
+  <div class="wrap ft-cols">
+    <div><h4>회사소개</h4><a href="#group">트래블러 소개</a><a href="https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%84%9C%EA%B5%AC%20%EC%B2%AD%EC%82%AC%EC%84%9C%EB%A1%9C%2041" target="_blank" rel="noopener">찾아오시는 길</a></div>
+    <div><h4>고객지원</h4><a href="http://pf.kakao.com/_ICcSn/chat" target="_blank" rel="noopener">카카오톡 상담</a><a href="tel:010-9675-0307">전화 010-9675-0307</a><a href="mailto:aassed@naver.com">이메일 문의</a></div>
+    <div><h4>여행지</h4><a href="#sea">동남아</a><a href="#china">중국</a></div>
+    <div><h4>트래블러 채널</h4><a href="https://blog.traveler-kr.com" target="_blank" rel="noopener">여행 이야기 블로그</a><a href="https://www.youtube.com/@traveler_daejeon" target="_blank" rel="noopener">유튜브</a></div>
+    <div><h4>사진 출처</h4><button class="link" id="creditBtn">사진 저작권 정보</button></div>
+  </div>
+  <div class="wrap ft-info">
+    <a href="#" class="logo logo-sm"><span>TRA</span><em>V</em><span>ELER</span></a>
+    <p>상호 : 트래블러 &nbsp;|&nbsp; 주소 : 대전광역시 서구 청사서로 41 &nbsp;|&nbsp; 연락처 : 010-9675-0307 &nbsp;|&nbsp; 이메일 : aassed@naver.com</p>
+    <p>Copyright © traveler-kr.com All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- 퀵 메뉴 -->
+<div class="quickbar">
+  <a href="http://pf.kakao.com/_ICcSn/chat" target="_blank" rel="noopener" class="qk-kakao">카톡<br>상담</a>
+  <a href="tel:010-9675-0307" class="qk-tel">전화<br>상담</a>
+  <a href="#" class="qk-top">▲<br>위로</a>
+</div>
+
+<!-- 지역 상세 팝업 -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-dim" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="modal-x" data-close aria-label="닫기">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/credits.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
