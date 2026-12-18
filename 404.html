@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>트래블러</title>
+<script>
+  // 예전 블로그 주소(www.traveler-kr.com/123 등)로 들어오면 새 블로그 주소로 이동
+  (function () {
+    var p = location.pathname + location.search + location.hash;
+    if (/^\/(\d+|entry|category|tag|guestbook|notice|pages|archive|search|rss|manage|m\/)/.test(location.pathname)) {
+      location.replace('https://blog.traveler-kr.com' + p);
+    }
+  })();
+</script>
+<style>body{font-family:'Malgun Gothic',sans-serif;text-align:center;padding:120px 20px;color:#333}a{color:#1a8cff}</style>
+</head>
+<body>
+<h1>페이지를 찾을 수 없습니다</h1>
+<p style="margin:16px 0 30px">주소가 바뀌었거나 없는 페이지입니다.</p>
+<p><a href="/">트래블러 홈으로</a> &nbsp;|&nbsp; <a href="https://blog.traveler-kr.com">여행 이야기 블로그</a></p>
+</body>
+</html>
