@@ -6,10 +6,10 @@
   /* 카드 */
   const cardHTML = r => `
     <article class="card" data-id="${r.id}" data-tab="${r.tab}" tabindex="0">
-      <div class="card-img"><img src="${r.img}" alt="${r.name}" loading="lazy"><span class="card-badge">${r.country}</span></div>
+      <div class="card-img"><img src="${r.img}" alt="${r.photoAlt || r.name}" loading="lazy"><span class="card-badge">${r.country}</span></div>
       <h3>${r.title}</h3>
       <p class="tags">${r.tags}</p>
-      <div class="meta"><span class="days">추천 ${r.days}</span><span class="ask">맞춤견적 <small>문의</small></span></div>
+      <div class="meta"><span class="days">${r.detail ? r.days : `추천 ${r.days}`}</span>${r.detail ? `<a class="ask" href="${r.detail}">상품 상세 보기</a>` : '<span class="ask">맞춤견적 <small>문의</small></span>'}</div>
     </article>`;
   ['sea', 'china'].forEach(a => { $('#cards-' + a).innerHTML = R.filter(r => r.area === a).map(cardHTML).join(''); });
 
@@ -29,7 +29,7 @@
 
   /* 지역 메뉴 */
   const sea = R.filter(r => r.area === 'sea'), cn = R.filter(r => r.area === 'china');
-  const link = r => `<a href="#" data-open="${r.id}">${r.name}</a>`;
+  const link = r => r.detail ? `<a href="${r.detail}">${r.name}</a>` : `<a href="#" data-open="${r.id}">${r.name}</a>`;
   $('#lnb').innerHTML = `<div class="lnb-row"><a href="#sea" class="grp">동남아</a>${sea.map(link).join('')}</div><div class="lnb-row"><a href="#china" class="grp">중국</a>${cn.map(link).join('')}</div>`;
   $('#allMenuInner').innerHTML = `<div><h5>동남아</h5><div class="am-links">${sea.map(link).join('')}</div></div><div><h5>중국</h5><div class="am-links">${cn.map(link).join('')}</div></div>`;
   $('#allMenuBtn').addEventListener('click', () => $('#allMenuPanel').classList.toggle('show'));
@@ -42,6 +42,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
   function openRegion(id) {
     const r = R.find(x => x.id === id); if (!r) return;
+    if (r.detail) { window.location.assign(r.detail); return; }
     openModal(`
       <div class="md-img" style="background-image:url('${r.img}')"><h2><small>${r.country}</small>${r.name}</h2></div>
       <div class="md-body">
@@ -54,7 +55,7 @@
   }
   document.addEventListener('click', e => {
     const o = e.target.closest('[data-open]'); if (o) { e.preventDefault(); openRegion(o.dataset.open); return; }
-    const c = e.target.closest('.card'); if (c) openRegion(c.dataset.id);
+    const c = e.target.closest('.card'); if (c && !e.target.closest('a')) openRegion(c.dataset.id);
     if (!e.target.closest('#allMenuPanel, #allMenuBtn')) $('#allMenuPanel').classList.remove('show');
   });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList?.contains('card')) openRegion(e.target.dataset.id); });

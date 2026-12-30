@@ -210,6 +210,13 @@ window.REGIONS = [
       ['창산과 이해가 품은 백족의 도시', '대리 고성']
     ],
     desc: '사계절 봄 날씨의 고원 지대입니다. 고산 지역이라 일정과 컨디션 관리까지 세심하게 챙겨 드립니다.'
+  },
+  {
+    id: 'lianyungang', area: 'china', tab: 'lianyungang', country: 'CHINA · 장쑤성',
+    img: 'lianyungang-huaguoshan.webp', photoAlt: '연운항 화과산 정상',
+    name: '연운항', title: '쑤첸·연운항 페리투어 6박 7일',
+    tags: '#인천항페리 #화과산 #홍택호습지 #동해온천',
+    days: '6박 7일', detail: 'lianyungang.html'
   }
 ];
 
