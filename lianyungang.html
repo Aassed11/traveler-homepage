@@ -80,6 +80,33 @@ header.hero .wrap{position:relative;z-index:2;width:100%}
 .fare-tiers .fare-best strong,.fare-tiers small{color:var(--sea)}
 .fare-tiers small{font-size:11px;font-weight:700}
 .fare-guide-note{margin:8px 0 0;color:var(--sub);font-size:12px;line-height:1.45}
+.facts dd.fare-main{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.facts dd.fare-main > span:first-child{white-space:nowrap}
+.fare-escort{font-size:clamp(11px,2.7vw,13px);line-height:1.35;font-weight:700;letter-spacing:0;color:var(--sea);background:var(--sea-soft);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.ferry-guide .sec{scroll-margin-top:76px}
+.ferry-guide-panel{overflow:hidden;border:1px solid var(--line);border-top:4px solid var(--sea);border-radius:12px;background:var(--surface)}
+.ferry-floors{width:100%;border-collapse:collapse;line-height:1.45}
+.ferry-floors thead{background:var(--sea-soft);color:var(--ink);text-align:left}
+.ferry-floors thead th{font-size:13px;padding:9px 13px}
+.ferry-floors tbody th{width:82px;text-align:center;color:var(--sea);background:var(--bg);font-size:15px;white-space:nowrap}
+.ferry-floors thead th:first-child{text-align:center}
+.ferry-floors tbody th,.ferry-floors td{border-top:1px solid var(--line)}
+.ferry-floors td{padding:9px 13px}
+.ferry-floors dl,.ferry-floors dd{margin:0}
+.ferry-floors dl>div{display:grid;grid-template-columns:116px minmax(0,1fr);gap:0 9px;padding:3px 0;font-size:14px}
+.ferry-floors dt{font-weight:750;color:var(--ink)}
+.ferry-floors dd{color:var(--sub);overflow-wrap:break-word}
+.ferry-guide-note{margin:0;border-top:1px solid var(--line);padding:9px 14px;font-size:12px;color:var(--sub)}
+.ferry-meeting{margin:0;padding:14px;border-top:1px solid var(--line)}
+.ferry-meeting figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:10px;font-size:15px}
+.ferry-meeting figcaption span{color:var(--sea);background:var(--sea-soft);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:750;white-space:nowrap}
+.ferry-map-link{display:block;color:var(--sea);text-decoration:none;font-size:13px;font-weight:750}
+.ferry-map-link img{display:block;width:100%;height:auto;box-sizing:border-box;border-radius:8px;border:1px solid var(--line);background:#fff}
+.ferry-map-link span{display:block;text-align:right;margin-top:7px}
+.ferry-map-link:hover span,.ferry-map-link:focus-visible span{text-decoration:underline}
+@media(max-width:520px){.ferry-floors tbody th{width:54px;font-size:13px}.ferry-floors thead th,.ferry-floors td{padding-inline:8px}.ferry-floors dl>div{grid-template-columns:72px minmax(0,1fr);gap:0 6px;font-size:12px}.ferry-meeting{padding:12px}.ferry-meeting figcaption{font-size:14px}}
+@media(max-width:340px){.ferry-floors dl>div{grid-template-columns:1fr;padding:4px 0}}
+
 @media (max-width:360px){.facts .fare-fact{padding-inline:10px}}
 nav.days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:28px}
 nav.days .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
@@ -408,14 +435,14 @@ footer{padding:40px 0 56px}
     <div><dt>숙박</dt><dd>페리 2박 · 호텔 4박</dd></div>
     <div class="fare-fact">
       <dt>판매금액 <span class="fn">(1인, 20명 출발 기준)</span></dt>
-      <dd class="price">790,000원</dd>
+      <dd class="price fare-main"><span>820,000원</span><span class="fare-escort">20명 이상 출발 시 인솔자 동반</span></dd>
       <dd class="fare-guide">
         <strong class="fare-guide-title">출발 인원별 1인 요금</strong>
-        <p class="fare-guide-copy">함께 출발하는 인원이 많을수록 1인 여행비가 낮아집니다. <b>79만 원은 20명 출발 기준</b>입니다.</p>
+        <p class="fare-guide-copy">함께 출발하는 인원이 많을수록 1인 여행비가 낮아집니다. <b>82만 원은 20명 출발 기준</b>입니다.</p>
         <ul class="fare-tiers" role="list">
-          <li class="fare-best"><span>20명 출발</span><strong>79만 원</strong><small>가장 저렴</small></li>
-          <li><span>15명 출발</span><strong>85만 원</strong></li>
-          <li><span>10명 출발</span><strong>90만 원</strong></li>
+          <li class="fare-best"><span>20명 출발</span><strong>82만 원</strong><small>가장 저렴</small></li>
+          <li><span>15명 출발</span><strong>88만 원</strong></li>
+          <li><span>10명 출발</span><strong>93만 원</strong></li>
         </ul>
         <p class="fare-guide-note">※ 최소 출발 인원은 10명이며, 위 요금은 성인 2인 1실 이용 기준입니다.</p>
       </dd>
@@ -531,6 +558,31 @@ footer{padding:40px 0 56px}
 
 <p class="note">※ 상기 일정과 식사 순서, 식당, 메뉴는 현지 및 기타 상황에 따라 변경될 수 있습니다.</p>
 
+<section class="ferry-guide" aria-labelledby="ferry-guide-heading">
+  <h2 class="sec" id="ferry-guide-heading">하모니 윈강호 층별 시설 안내</h2>
+  <div class="ferry-guide-panel">
+    <table class="ferry-floors" aria-label="하모니 윈강호 층별 시설">
+      <thead><tr><th scope="col">층</th><th scope="col">시설 및 이용 안내</th></tr></thead>
+      <tbody>
+          <tr><th scope="row">9층</th><td><dl><div><dt>야외 테라스</dt><dd>바다 전망과 야외 휴식 공간 · 파라솔, 무대, 테이블</dd></div></dl></td></tr>
+          <tr><th scope="row">8층</th><td><dl><div><dt>객실</dt><dd>VIP 스위트(2인실)</dd></div><div><dt>객실</dt><dd>로얄 스위트(2인실) / 로얄(2인실) · 바다 전망 퀸룸</dd></div><div><dt>카페</dt><dd>메뉴 및 운영 시간은 선내에서 확인</dd></div></dl></td></tr>
+          <tr><th scope="row">7층</th><td><dl><div><dt>객실</dt><dd>비즈니스(4인실), 일등실(6인실)</dd></div><div><dt>레스토랑</dt><dd>350명 동시 수용</dd></div><div><dt>BBQ</dt><dd>72명 동시 수용</dd></div><div><dt>영화관</dt><dd>70명 동시 수용 · 무료<br>가는 편: 탈주, 범죄도시 / 오는 편: 거미집, 서울의 봄</dd></div><div><dt>마작실</dt><dd>1시간 1만 원 / 20시간 6만 원</dd></div></dl></td></tr>
+          <tr><th scope="row">6층</th><td><dl><div><dt>쇼핑 구역</dt><dd>면세점, 매점, 특산품점 등</dd></div></dl></td></tr>
+          <tr><th scope="row">5층</th><td><dl><div><dt>바(BAR)</dt><dd>운영 시간·메뉴·요금은 선내에서 확인</dd></div><div><dt>KTV</dt><dd>노래방 · 프런트 데스크에서 예약</dd></div><div><dt>무도장</dt><dd>20:00~22:00 · 신청곡 무료<br>단독 대관 18:30~22:00 (20만 원)</dd></div><div><dt>프런트 데스크</dt><dd>체크인 및 각종 안내</dd></div></dl></td></tr>
+          <tr><th scope="row">3~1층</th><td><dl><div><dt>화물 구역</dt><dd>화물 전용 공간</dd></div></dl></td></tr>
+      </tbody>
+    </table>
+    <p class="ferry-guide-note">※ 선내 시설 운영 시간, 요금 및 영화 상영작은 변경될 수 있습니다.</p>
+    <figure class="ferry-meeting">
+      <figcaption><span>출발 미팅 장소</span><strong>인천항 국제여객터미널 2층 연운항 매표소 앞</strong></figcaption>
+      <a class="ferry-map-link" href="lianyungang-terminal-map.webp" target="_blank" rel="noopener">
+        <img src="lianyungang-terminal-map.webp" width="1652" height="696" loading="lazy" decoding="async" alt="인천항 국제여객터미널 평면도. 만나는 곳은 통합홀 매표소 앞 빨간 표시에 있습니다.">
+        <span>터미널 지도 크게 보기 ›</span>
+      </a>
+    </figure>
+  </div>
+</section>
+
 <h2 class="sec" id="press">언론에 소개된 여행</h2>
 <p class="press-lead">파이낸셜리뷰 기자가 이 일정을 직접 다녀와 쓴 기사입니다.</p>
 <div class="press"><a class="press-card" href="https://www.financialreview.co.kr/news/articleView.html?idxno=47374" target="_blank" rel="noopener"><span class="pc-meta">파이낸셜리뷰 · 2026.12.22 · 조용식 기자</span><b class="pc-title">[여행스케치] 연운항 ① 서해를 건너 만난 중국 장쑤성, 역사와 자연에 취하다</b><span class="pc-sum">기자가 하모니 윈강호를 타고 다녀온 6박 7일 일정의 앞부분입니다. 항왕고리, 용운성, 삼태산, 양하 양조장, 홍택호 습지, 동해 수정성을 차례로 소개하고, 역사와 자연을 함께 즐길 수 있는 체류형 여행지로 평가했습니다.</span><span class="pc-go">기사 원문 보기 ›</span></a><a class="press-card" href="https://www.financialreview.co.kr/news/articleView.html?idxno=47375" target="_blank" rel="noopener"><span class="pc-meta">파이낸셜리뷰 · 2026.12.22 · 조용식 기자</span><b class="pc-title">[여행스케치] 연운항 ② 서해를 건너 만난 중국 장쑤성, 온천과 명산에 머물다</b><span class="pc-sum">여정의 후반부입니다. 숲속 온천 리조트에서 이틀을 머물며 온천과 건강관리 시설을 체험하고, 해상운대산 법기사와 『서유기』의 무대 화과산을 둘러본 뒤 페리로 돌아오는 과정을 담았습니다.</span><span class="pc-go">기사 원문 보기 ›</span></a><a class="press-card" href="https://www.financialreview.co.kr/news/articleView.html?idxno=47377" target="_blank" rel="noopener"><span class="pc-meta">파이낸셜리뷰 · 2026.12.22 · 조용식 기자</span><b class="pc-title">[현장 인터뷰] 왕톄정 총지배인, 숲과 온천에 건강을 더하다</b><span class="pc-sum">4·5일차 숙소인 동해삼림온천 리조트의 총지배인 인터뷰입니다. 숲 산책과 호수 경관, 온천, 건강관리를 결합한 운영 방식과 한국인 여행객을 위한 준비를 소개합니다.</span><span class="pc-go">기사 원문 보기 ›</span></a></div>
@@ -607,11 +659,12 @@ footer{padding:40px 0 56px}
   <div class="incl-box yes"><h3><span>✓</span>포함</h3><ul>
     <li>왕복 선박료: 4인실을 2인이 사용, 선내 식사 6회, 항만이용세, 유류할증료 포함</li><li>승선 시 짐 운반 서비스(포터 비용)</li>
     <li>현지 일정상 호텔(2인 1실), 식사, 입장료 및 표기사항</li>
+    <li>여행자보험(1억 원)</li>
+    <li>현지 가이드·기사 팁</li>
     <li>기타 일정표상 비용 일체</li>
   </ul></div>
   <div class="incl-box no"><h3><span>✕</span>불포함</h3><ul>
-    <li>여행자 보험(개별 가입 · 모객 여행사에서 안내)</li><li>현지 가이드·기사 팁 1인당 100위안(약 2만 원, 연운항 도착 후 가이드에게 직접 지불)</li>
-    <li>현지 개인경비(음료수, 간식, 주류 및 기타)</li>
+    <li>기타 개인경비</li>
   </ul></div>
 </div>
 
@@ -651,7 +704,7 @@ footer{padding:40px 0 56px}
 </ul></div>
 <div class="folds">
 <details class="fold"><summary>보험</summary><ul>
-  <li><b>여행자 보험:</b> 상품가에 포함되어 있지 않아 각자 가입하셔야 하며, 가입 방법은 예약하신 여행사에서 안내해 드립니다. 연령에 따라 가입 조건과 보장 범위가 다를 수 있으니 미리 확인해 주세요.</li>
+  <li><b>여행자보험(1억 원):</b> 상품가에 포함되어 있습니다. 연령에 따라 가입 조건과 보장 범위가 다를 수 있으니 미리 확인해 주세요.</li>
 </ul></details>
 <details class="fold"><summary>인솔 및 일정</summary><ul>
   <li>20명 이상 출발 시 한국인 인솔자가 인천항에서부터 동행합니다. 20명 미만 출발 시에는 인솔자 없이 진행되며, 연운항 도착 후 현지 가이드가 안내해 드립니다.</li>
