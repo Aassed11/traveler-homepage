@@ -65,6 +65,22 @@ header.hero .wrap{position:relative;z-index:2;width:100%}
 .facts dd.price{font-size:20px;color:var(--red);letter-spacing:-.01em}
 .facts .fn{font-size:12px}
 .facts dd.note-s{margin-top:4px;font-size:12px;font-weight:500;color:var(--sub);line-height:1.5}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:680px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.facts .fare-fact{grid-column:1/-1;padding:14px 16px 16px}
+.facts .fare-fact .price{font-size:clamp(25px,5vw,31px);line-height:1.25}
+.facts dd.fare-guide{margin:10px 0 0;padding:12px clamp(9px,2.4vw,16px);background:var(--sea-soft);border:1px solid var(--line);border-left:4px solid var(--sea);border-radius:9px;font-weight:400}
+.fare-guide-title{display:block;font-size:17px;line-height:1.35;color:var(--ink)}
+.fare-guide-copy{margin:5px 0 10px;font-size:14px;line-height:1.5;color:var(--ink)}
+.fare-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,1.3vw,10px);list-style:none;margin:0;padding:0}
+.fare-tiers li{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:7px 2px;border:1px solid var(--line);border-radius:7px;background:var(--surface);text-align:center;line-height:1.25}
+.fare-tiers li.fare-best{border-color:var(--sea)}
+.fare-tiers span{font-size:clamp(11px,2.9vw,14px);color:var(--sub);white-space:nowrap}
+.fare-tiers strong{font-size:clamp(15px,4vw,22px);color:var(--ink);white-space:nowrap}
+.fare-tiers .fare-best strong,.fare-tiers small{color:var(--sea)}
+.fare-tiers small{font-size:11px;font-weight:700}
+.fare-guide-note{margin:8px 0 0;color:var(--sub);font-size:12px;line-height:1.45}
+@media (max-width:360px){.facts .fare-fact{padding-inline:10px}}
 nav.days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:28px}
 nav.days .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
 nav.days a{flex:none;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;background:var(--surface)}
@@ -390,8 +406,20 @@ footer{padding:40px 0 56px}
     <div><dt>출발·도착</dt><dd>인천 국제여객터미널</dd><dd class="note-s">2027년 1월부터 매주 토요일 출발 · 금요일 도착</dd></div>
         <div><dt>이동 수단</dt><dd>페리·전용차량</dd></div>
     <div><dt>숙박</dt><dd>페리 2박 · 호텔 4박</dd></div>
-    <div><dt>판매금액 <span class="fn">(1인, 20명 출발 기준)</span></dt><dd class="price">790,000원</dd></div>
-    <div><dt>요금 기준 인원</dt><dd class="big">20명</dd><dd class="note-s">20명 미만 출발 시 1인 추가요금<br>15명 +6만원 · 10명 +11만원<br>최소 출발인원 10명</dd></div>
+    <div class="fare-fact">
+      <dt>판매금액 <span class="fn">(1인, 20명 출발 기준)</span></dt>
+      <dd class="price">790,000원</dd>
+      <dd class="fare-guide">
+        <strong class="fare-guide-title">출발 인원별 1인 요금</strong>
+        <p class="fare-guide-copy">함께 출발하는 인원이 많을수록 1인 여행비가 낮아집니다. <b>79만 원은 20명 출발 기준</b>입니다.</p>
+        <ul class="fare-tiers" role="list">
+          <li class="fare-best"><span>20명 출발</span><strong>79만 원</strong><small>가장 저렴</small></li>
+          <li><span>15명 출발</span><strong>85만 원</strong></li>
+          <li><span>10명 출발</span><strong>90만 원</strong></li>
+        </ul>
+        <p class="fare-guide-note">※ 최소 출발 인원은 10명이며, 위 요금은 성인 2인 1실 이용 기준입니다.</p>
+      </dd>
+    </div>
       </dl>
   <ul class="hl">
     <li><b>5A급 관광지</b> 화과산·홍택호 습지 <span>중국 최고 등급</span></li>
